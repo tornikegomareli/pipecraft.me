@@ -5,6 +5,7 @@ import Article from "./pages/Article";
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
 import Talk from "./pages/Talk";
+import "./lib/count";
 import "./styles/global.css";
 
 // Articles and talks read in one narrow column

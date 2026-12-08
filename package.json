@@ -32,6 +32,7 @@
     "highlight.js": "^11.11.1",
     "marked": "^15.0.4",
     "marked-highlight": "^2.2.2",
+    "posthog-js": "^1.457.12",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.0.0",

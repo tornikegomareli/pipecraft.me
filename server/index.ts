@@ -6,6 +6,7 @@ import { SITE_CONFIG } from "./config";
 import { getContributions, getStarredRepositories, getTopRepositories } from "./github";
 import { getAllPosts, getPostBySlug } from "./markdown";
 import { renderCard } from "./og";
+import { relay } from "./relay";
 import type { Section } from "./types";
 
 const distPath = join(process.cwd(), "dist");
@@ -143,6 +144,8 @@ const app = new Elysia()
   .onRequest(async ({ request, set }) => {
     const url = new URL(request.url);
     const path = url.pathname;
+
+    if (path.startsWith("/relay/")) return relay(request, url);
 
     // Skip API routes
     if (path.startsWith("/api/")) return;

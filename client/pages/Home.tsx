@@ -209,7 +209,7 @@ export default function Home() {
     );
   }
   const articles = writing(posts);
-  if ((all || filter === "/writing") && articles.length) {
+  if (all && articles.length) {
     cards.push(<WritingIndex key="writing" posts={articles} index={i++} />);
   }
   const talks = posts?.talks ?? [];

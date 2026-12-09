@@ -84,12 +84,17 @@ async function card(path: string): Promise<Response> {
 }
 
 // Link preview bots don't run JavaScript, so the page's preview tags go into the HTML
+const PAGES: Record<string, { title: string; description: string }> = {
+  "/writing": { title: "Writing", description: `Essays and articles by ${SITE_CONFIG.name}.` },
+};
+
 async function withPreview(html: string, path: string): Promise<string> {
   const post = (await posts).get(path);
+  const page = post ? { title: post.title, description: post.spoiler } : PAGES[path];
   const esc = Bun.escapeHTML;
-  const title = post?.title ?? SITE_CONFIG.name;
-  const description = post?.spoiler ?? SITE_CONFIG.description;
-  const tags = `<title>${esc(post ? `${post.title} — ${SITE_CONFIG.name}` : title)}</title>
+  const title = page?.title ?? SITE_CONFIG.name;
+  const description = page?.description ?? SITE_CONFIG.description;
+  const tags = `<title>${esc(page ? `${page.title} — ${SITE_CONFIG.name}` : title)}</title>
     <meta name="description" content="${esc(description)}" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />

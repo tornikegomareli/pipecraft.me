@@ -5,10 +5,11 @@ import Article from "./pages/Article";
 import Home from "./pages/Home";
 import Projects from "./pages/Projects";
 import Talk from "./pages/Talk";
+import Writing from "./pages/Writing";
 import "./lib/count";
 import "./styles/global.css";
 
-// Articles and talks read in one narrow column
+// Writing, articles and talks read in one narrow column
 function Page() {
   return (
     <div className="page">
@@ -30,12 +31,12 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/apps" element={<Home />} />
         <Route path="/oss" element={<Home />} />
-        <Route path="/writing" element={<Home />} />
         <Route path="/talks" element={<Home />} />
         <Route path="/about" element={<Navigate to="/" replace />} />
         <Route path="/posts" element={<Navigate to="/writing" replace />} />
         <Route path="/essays" element={<Navigate to="/writing" replace />} />
         <Route element={<Page />}>
+          <Route path="/writing" element={<Writing />} />
           <Route path="/talks/:slug" element={<Talk />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/:section/:slug" element={<Article />} />

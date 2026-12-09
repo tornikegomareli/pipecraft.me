@@ -721,6 +721,31 @@ a.card:active {
 .head p {
   color: var(--text-2);
 }
+
+/* The writing page: essays, then articles */
+.wr-section + .wr-section {
+  margin-top: 48px;
+}
+.wr-label {
+  margin-bottom: 12px;
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 400;
+}
+.wr .row {
+  max-width: none;
+}
+.wr-spoiler {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-bottom: 2px;
+  color: color-mix(in srgb, var(--text) 75%, var(--bg));
+}
+.wr-meta {
+  display: block;
+}
 .video {
   position: relative;
   aspect-ratio: 16 / 9;
